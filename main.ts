@@ -12,10 +12,10 @@ function readInput(name: string): string {
   }
 }
 
-function readLines(name: string): string[] {
-  const raw = readInput(name);
-  if (!raw) return [];
-  return raw.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 0);
+function readInputLines(name: string): string[] {
+  const text = readInput(name);
+  if (!text) return [];
+  return text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 }
 
 function writeOutput(name: string, content: string): void {
@@ -23,32 +23,58 @@ function writeOutput(name: string, content: string): void {
   writeFileSync(join(outputDir, name), content, "utf8");
 }
 
-function escapeHtml(text: string): string {
+function escapeXml(text: string): string {
   return text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+    .replace(/'/g, "&apos;");
 }
 
-const lines = readLines("input.txt");
-const prompt = readInput("prompt.txt");
+function summarize(sentence: string): string {
+  const text = sentence.trim().replace(/\s+/g, " ");
+  if (!text) return "Adulthood, reviewed in one sentence: nothing to review.";
+  return `Adulthood, reviewed in one sentence: ${text}`;
+}
 
-const sentences: string[] = [];
-for (const line of lines) {
-  const cleaned = line.replace(/[.!?。！？]+$/u, "").trim();
-  if (cleaned.length > 0) {
-    sentences.push(cleaned.charAt(0).toUpperCase() + cleaned.slice(1));
+function main(): void {
+  const args = process.argv.slice(2);
+  if (args.includes("--help") || args.includes("-h")) {
+    process.stdout.write(
+      "Usage: node main.ts\n" +
+        "Reads /input/sentence.txt (or stdin) and writes /output/review.json\n",
+    );
+    return;
   }
+
+  let sentence = "";
+  if (!process.stdin.isTTY) {
+    sentence = readFileSync(0, "utf8").trim();
+  }
+  if (!sentence) {
+    sentence = readInput("sentence.txt");
+  }
+  if (!sentence) {
+    sentence = readInput("input.txt");
+  }
+  if (!sentence) {
+    sentence = readInputLines("input.jsonl").join(" ");
+  }
+
+  const review = summarize(sentence);
+  const payload = {
+    review,
+    sentence,
+    chars: sentence.length,
+    words: sentence ? sentence.split(/\s+/).length : 0,
+  };
+
+  writeOutput("review.json", JSON.stringify(payload, null, 2) + "\n");
+  writeOutput("review.txt", review + "\n");
+  writeOutput("review.xml", `<review>${escapeXml(review)}</review>\n`);
+
+  process.stdout.write(review + "\n");
 }
 
-const joined = sentences.length > 0 ? sentences.join(" ") : "Adulthood, reviewed in one sentence.";
-const review = joined.charAt(0).toUpperCase() + joined.slice(1);
-if (!/[.!?]$/.test(review)) {
-  reviewEnd = review + ".";
-}
-
-writeOutput("review.txt", review + "\n");
-writeOutput("review.html", "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Adulthood, Reviewed in One Sentence</title>\n</head>\n<body>\n<p>" + escapeHtml(review) + "</p>\n</body>\n</html>\n");
-writeOutput("summary.json", JSON.stringify({ prompt: prompt || null, sentence_count: sentences.length, review: review }, null, 2) + "\n");
+main();
