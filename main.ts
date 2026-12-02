@@ -12,69 +12,68 @@ function readInput(name: string): string {
   }
 }
 
-function readInputLines(name: string): string[] {
-  const text = readInput(name);
-  if (!text) return [];
-  return text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+function readStdin(): string {
+  try {
+    return readFileSync(0, "utf8").trim();
+  } catch {
+    return "";
+  }
 }
 
-function writeOutput(name: string, content: string): void {
-  mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), content, "utf8");
+function readSentence(): string {
+  return readInput("sentence.txt") || readInput("adulthood.txt") || readStdin();
 }
 
-function escapeXml(text: string): string {
+function slugify(text: string): string {
   return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
 }
 
-function summarize(sentence: string): string {
-  const text = sentence.trim().replace(/\s+/g, " ");
-  if (!text) return "Adulthood, reviewed in one sentence: nothing to review.";
-  return `Adulthood, reviewed in one sentence: ${text}`;
+function review(sentence: string): string {
+  const text = sentence.trim();
+  if (!text) {
+    return "Nothing to review: the input sentence is empty.";
+  }
+
+  const words = text.split(/\s+/).filter(Boolean);
+  const len = text.length;
+  const first = words[0] ?? "";
+
+  let verdict: string;
+  if (/\b(drunk|sober|hangover|regret|night|bar|party)\b/i.test(text)) {
+    verdict = "a cautionary tale of excess";
+  } else if (/\b(rent|mortgage|bill|salary|tax|401|savings|budget)\b/i.test(text)) {
+    verdict = "the arithmetic of grown-up life";
+  } else if (/\b(love|date|marry|divorce|break|heart|ex)\b/i.test(text)) {
+    verdict = "a romance with a compliance review";
+  } else if (/\b(work|job|boss|meeting|deadline|promotion|career)\b/i.test(text)) {
+    verdict = "a performance review with feelings";
+  } else if (/\b(parent|mother|father|mom|dad|family|child|sibling)\b/i.test(text)) {
+    verdict = "a family audit nobody asked for";
+  } else if (/\b(health|doctor|gym|sleep|diet|exercise|anxiety)\b/i.test(text)) {
+    verdict = "a wellness check with receipts";
+  } else if (/\b(dream|hope|future|plan|goal|ambition)\b/i.test(text)) {
+    verdict = "a vision statement under review";
+  } else {
+    verdict = "a quiet, ordinary slice of adulthood";
+  }
+
+  const tone = len > 120 ? "long-winded" : len < 20 ? "terse" : "measured";
+  const opener = first ? `"${first}"` : "This sentence";
+
+  return `${opener} reads as ${verdict} — ${tone}, and somehow still about being an adult.`;
 }
 
 function main(): void {
-  const args = process.argv.slice(2);
-  if (args.includes("--help") || args.includes("-h")) {
-    process.stdout.write(
-      "Usage: node main.ts\n" +
-        "Reads /input/sentence.txt (or stdin) and writes /output/review.json\n",
-    );
-    return;
-  }
+  const sentence = readSentence();
+  const result = review(sentence);
 
-  let sentence = "";
-  if (!process.stdin.isTTY) {
-    sentence = readFileSync(0, "utf8").trim();
-  }
-  if (!sentence) {
-    sentence = readInput("sentence.txt");
-  }
-  if (!sentence) {
-    sentence = readInput("input.txt");
-  }
-  if (!sentence) {
-    sentence = readInputLines("input.jsonl").join(" ");
-  }
-
-  const review = summarize(sentence);
-  const payload = {
-    review,
-    sentence,
-    chars: sentence.length,
-    words: sentence ? sentence.split(/\s+/).length : 0,
-  };
-
-  writeOutput("review.json", JSON.stringify(payload, null, 2) + "\n");
-  writeOutput("review.txt", review + "\n");
-  writeOutput("review.xml", `<review>${escapeXml(review)}</review>\n`);
-
-  process.stdout.write(review + "\n");
+  mkdirSync(outputDir, { recursive: true });
+  writeFileSync(join(outputDir, "review.txt"), result + "\n", "utf8");
+  writeFileSync(join(outputDir, "result.json"), JSON.stringify({ sentence, review: result }, null, 2) + "\n", "utf8");
 }
 
 main();
