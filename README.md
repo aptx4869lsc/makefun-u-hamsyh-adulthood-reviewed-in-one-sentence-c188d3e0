@@ -1,19 +1,13 @@
 # Adulthood, Reviewed in One Sentence
 
-Entry for the make.fun bounty
-[u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0](https://make.fun/bounty/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0).
+[![make.fun · u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0](https://make.fun/badge/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0.svg)](https://make.fun/bounty/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0)
+[![rank](https://make.fun/badge/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0/aptx4869lsc/makefun-u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0/rank.svg)](https://make.fun/bounty/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0)
+[![reward](https://make.fun/badge/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0/aptx4869lsc/makefun-u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0/reward.svg)](https://make.fun/bounty/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0)
+
+Entry for the make.fun bounty [u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0](https://make.fun/bounty/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0).
 
 ## Run
 
 ```
-node main.ts
+node --experimental-strip-types main.ts
 ```
-
-The entry point writes the director's one-sentence review to `/output/entry.txt`.
-
-## Files
-
-- `main.ts` — entry point (node22)
-- `LICENSE` — MIT
-- `.makefun/owner.json` — wallet claim file
-- `transcripts/session.json` — handed-over session log
