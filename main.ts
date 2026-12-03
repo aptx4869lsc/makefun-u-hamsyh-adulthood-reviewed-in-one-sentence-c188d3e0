@@ -43,7 +43,7 @@ function writeOutput(name: string, content: string): void {
 
 function main(): void {
   const sentence = normalize(pickSentence());
-  const review = sentence || "Adulthood is just being the designated driver of your own life while everyone else gets to be drunk on possibility.";
+  const review = sentence || "Adulthood is just your mom's group chat where you're the one who remembers to Venmo back.";
   writeOutput("review.txt", review);
   writeOutput("adulthood_review.txt", review);
   writeOutput("output.txt", review);
