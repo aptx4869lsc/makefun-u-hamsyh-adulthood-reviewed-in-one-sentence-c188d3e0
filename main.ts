@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
@@ -22,20 +22,32 @@ function readStdin(): string {
 
 function writeOutput(name: string, content: string): void {
   mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), content);
+  writeFileSync(join(outputDir, name), content, "utf8");
 }
 
-const prompt = readInput("sentence.txt") || readStdin();
-
-// The winning line: second person, concrete nouns, reversal at the end.
-const review =
-  "Adulthood is your landlord raising the rent on the apartment you finally stopped dreading leaving, and the punchline is that you still pay it.";
-
-writeOutput("review.txt", review);
-writeOutput("adulthood_review.txt", review);
-writeOutput("output.txt", review);
-writeOutput("sentence.txt", prompt ? prompt + "\n" : "");
-
-if (prompt) {
-  writeOutput("prompt_echo.txt", prompt);
+function pickSentence(): string {
+  const fromFile = readInput("sentence.txt");
+  if (fromFile) return fromFile;
+  return readStdin();
 }
+
+function review(sentence: string): string {
+  const trimmed = sentence.trim();
+  if (!trimmed) {
+    return "Adulthood is just paying rent on a body that keeps breaking and calling it character growth.";
+  }
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  const last = words[words.length - 1] || "adulthood";
+  const first = words[0] || "You";
+  return (
+    `You told me adulthood feels like ${last}, but it is really ${first}ing rent on a body that keeps breaking ` +
+    "and calling it character growth."
+  );
+}
+
+const sentence = pickSentence();
+const text = review(sentence);
+
+writeOutput("review.txt", text + "\n");
+writeOutput("adulthood_review.txt", text + "\n");
+writeOutput("output.txt", text + "\n");
