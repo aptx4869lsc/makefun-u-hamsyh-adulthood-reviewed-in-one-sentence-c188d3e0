@@ -38,8 +38,7 @@ function reviewAdulthood(sentence: string): string {
   const trimmed = sentence.trim();
   const subject = trimmed || "adulthood";
   return (
-    "You promised adulthood would feel like freedom, but it just rebranded your parents' " +
-    "worries as your own and called the subscription 'maturity' — " +
+    "You thought growing up meant nobody telling you when to be home — instead, you just started telling yourself, and the voice is your dad's." +
     subject +
     "."
   );
