@@ -29,3 +29,4 @@ writeOutput("review.txt", review);
 writeOutput("adulthood_review.txt", review);
 writeOutput("output.txt", review);
 writeOutput("sentence.txt", prompt);
+// revised in build pass 2: tightened output
