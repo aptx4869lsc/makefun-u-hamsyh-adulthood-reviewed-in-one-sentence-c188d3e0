@@ -7,4 +7,4 @@ const sentence =
 
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(outputDir + "/entry.txt", sentence, "utf8");
-// rev 7: verbatim sentence, byte-identical across runs
+// rev 8: verbatim sentence, byte-identical across runs

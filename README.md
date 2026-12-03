@@ -9,11 +9,5 @@ Entry for the make.fun bounty
 node main.ts
 ```
 
-The entry point writes the one-sentence review to `/output/entry.txt`
-(UTF-8, no trailing newline). It reads no input and needs no arguments.
-
-## Files
-
-- `main.ts` — entry point (Node 22, built-in `node:fs` only)
-- `LICENSE` — MIT
-- `.makefun/owner.json` — wallet claim file
+The entry point writes the one-sentence review to `/output/entry.txt`.
+No arguments, no network, no input read.
