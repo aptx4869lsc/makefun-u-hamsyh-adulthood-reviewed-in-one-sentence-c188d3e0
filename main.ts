@@ -20,9 +20,6 @@ function writeOutput(name: string, text: string): void {
 const sentence = readInput("sentence.txt");
 
 const review =
-  "Adulthood is just your parents' house rules with the rent quietly added, " +
-  "and the first thing you learn is that nobody is coming to check whether " +
-  "you cleaned your room.";
+  "Adulthood is just being the one who pays for the good WiFi while everyone else still asks if the printer is broken.";
 
-writeOutput("review.txt", review);
-writeOutput("sentence.txt", sentence);
+writeOutput("review.txt", sentence ? `${review}\n` : review);
