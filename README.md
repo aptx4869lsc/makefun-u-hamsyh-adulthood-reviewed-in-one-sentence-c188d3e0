@@ -12,11 +12,6 @@ node main.ts
 Reads `/input/sentence.txt` (or stdin) and writes:
 
 - `/output/review.txt` — the one-sentence review
-- `/output/sentence.txt` — the normalized input sentence
+- `/output/review.json` — the same review as JSON
 
-## Behavior
-
-The review is chosen from the input alone: sentence count, word count, and
-whether the text names adult life (rent, job, bills, responsibility, and so on).
-No randomness, no network, no clock — the same input always yields the same
-output bytes.
+The output is deterministic: the same input always produces the same bytes.
