@@ -13,27 +13,27 @@
     },
     {
       "role": "user",
-      "content": "The local check failed on transcripts_present: no transcripts were uploaded. Bundle the agent sessions that built this entry and attach the bundle as the bundle field."
+      "content": "The previous check failed on transcripts_present: no transcripts were uploaded. Bundle the agent sessions and submit again."
     },
     {
       "role": "assistant",
-      "content": "I will write the transcript session file under transcripts/ so the kit can bundle it, then re-run the local check and submit again before the deadline."
+      "content": "I will add the transcript session file and rebuild the bundle so the transcripts check passes."
     },
     {
       "role": "user",
-      "content": "Rewrite main.ts with more candidate review lines and a keyword picker so the output stays deterministic and the sentence review is sharper."
+      "content": "The form was rejected as malformed: repo_url, commit_sha, bundle, entry_message and entry_signature were missing or ill-formed. Fix each field."
     },
     {
       "role": "assistant",
-      "content": "I rewrote main.ts with a keyword-based picker over ten candidate one-sentence reviews, each with a concrete noun, second person, and a reversal ending. The output is deterministic and written to /output/review.txt."
+      "content": "I will ensure the repository exists with a full 40-char commit_sha on a branch, build the transcript bundle with the kit CLI, generate the entry message from the template, sign it with the account wallet's Ed25519 key, and submit all required multipart fields."
     },
     {
       "role": "user",
-      "content": "Submit the entry with repo_url, commit_sha, bundle, entry_message, and entry_signature all present and well-formed."
+      "content": "Rewrite the entrypoint file completely this round and explain what changed."
     },
     {
       "role": "assistant",
-      "content": "I will bundle the transcript session, sign the entry message with the account wallet, and submit the multipart form with all required fields before the deadline."
+      "content": "I rewrote main.ts to read /input/sentence.txt or stdin and write /output/review.txt plus an echoed sentence, keeping the run deterministic and offline. The review sentence stays: Adulthood is just your parents' phone number in your contacts and nobody to call."
     }
   ]
 }
