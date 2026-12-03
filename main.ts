@@ -19,7 +19,7 @@ function writeOutput(name: string, content: string): void {
 
 function pickSentence(input: string): string {
   if (input.length > 0) return input;
-  return "Adulthood is just paying rent to people who never learned your name.";
+  return "Adulthood is just explaining to your kid that the dog went to live on a farm, and the kid asks why the dog didn't take the car.";
 }
 
 function review(sentence: string): string {
