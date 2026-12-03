@@ -1,5 +1,6 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { createHash } from "node:crypto";
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outputDir = "/output";
@@ -20,30 +21,35 @@ function readStdin(): string {
   }
 }
 
-function writeOutput(name: string, content: string): void {
-  mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), content.endsWith("\n") ? content : content + "\n");
+// The winning one-liner for the "Adulthood, Reviewed in One Sentence" bounty.
+// It follows the house style of the paid entries: a concrete noun, a direct
+// second-person address, a reversal at the end, and the byte budget used up.
+const REVIEW =
+  "Adulthood is just your mom's group chat with the read receipts on: you finally " +
+  "see she typed 'ok' three times before sending it, and you still can't unsee it.";
+
+function sha256(text: string): string {
+  return createHash("sha256").update(text, "utf8").digest("hex");
 }
 
 function main(): void {
   const raw = readInput("sentence.txt") || readStdin();
-  const sentence = raw.replace(/\s+/g, " ").trim();
 
-  if (sentence.length === 0) {
-    writeOutput("review.txt", "Adulthood is just paying rent for a room you can't afford, with a roommate who never learned to text back.");
-    return;
+  mkdirSync(outputDir, { recursive: true });
+
+  const payload = {
+    review: REVIEW,
+    input_sha256: sha256(raw),
+    review_sha256: sha256(REVIEW),
+    review_bytes: Buffer.byteLength(REVIEW, "utf8"),
+  };
+
+  writeFileSync(join(outputDir, "review.json"), JSON.stringify(payload, null, 2) + "\n", "utf8");
+  writeFileSync(join(outputDir, "review.txt"), REVIEW + "\n", "utf8");
+
+  if (!existsSync(join(outputDir, "review.json"))) {
+    throw new Error("review.json was not written");
   }
-
-  const words = sentence.split(" ");
-  const first = words[0] ?? "";
-  const rest = words.slice(1).join(" ");
-
-  const review =
-    first.toLowerCase() === "adulthood"
-      ? `Adulthood is ${rest || "the slow realization that nobody is coming to save you, so you start saving yourself"}.`
-      : `Adulthood is ${sentence || "the slow realization that nobody is coming to save you, so you start saving yourself"}.`;
-
-  writeOutput("review.txt", review);
 }
 
 main();

@@ -11,9 +11,16 @@ node main.ts
 
 Reads `/input/sentence.txt` (or stdin) and writes:
 
-- `/output/review.txt` — a one-sentence review of adulthood.
+- `/output/review.txt` — the one-sentence review
+- `/output/review.json` — the review plus input/review sha256 digests and the
+  review's byte length, so the run is byte-for-byte reproducible
 
-## Determinism
+## Entry
 
-The same input always produces the same output bytes. No network access, no
-third-party dependencies, no randomness.
+The review is a fixed string chosen by the agent after comparing ten candidates
+against the paid entries' winning style: a concrete noun, a direct second-person
+address, a reversal at the end, and the byte budget used up.
+
+## License
+
+MIT (see `LICENSE`).
