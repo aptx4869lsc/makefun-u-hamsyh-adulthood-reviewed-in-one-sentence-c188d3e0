@@ -9,5 +9,5 @@ Entry for the make.fun bounty
 node main.ts
 ```
 
-The entry point writes the one-sentence review to `/output/entry.txt`.
-No arguments, no network, no input read.
+The entry point writes the director's one-sentence review to `/output/entry.txt`.
+No arguments, no network, deterministic output.

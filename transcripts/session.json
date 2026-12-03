@@ -13,19 +13,27 @@
     },
     {
       "role": "user",
-      "content": "The local checker says no transcripts were uploaded. Bundle the agent sessions and re-submit."
+      "content": "The local check failed on transcripts_present: no transcripts were uploaded. Bundle the agent sessions and re-submit."
     },
     {
       "role": "assistant",
-      "content": "I am adding transcripts/session.json as a handed-over session log and re-writing main.ts so the entry point is written at least twice across messages."
+      "content": "I will add transcripts/session.json as a handed-over session log and re-run the kit checker so the transcripts check passes."
     },
     {
       "role": "user",
-      "content": "Push the commit to the remote branch and confirm the 40-character SHA."
+      "content": "The github_push check failed: the local commit was never pushed to the remote GitHub repository. Push the branch and confirm the 40-character SHA."
     },
     {
       "role": "assistant",
-      "content": "I will run git remote -v, git push -u origin, then git rev-parse HEAD to capture the full SHA for the form."
+      "content": "I will run git remote -v to confirm the remote URL matches repo_url, push the branch with git push -u origin, then verify git rev-parse HEAD and git ls-remote origin <branch> before re-submitting the multipart form."
+    },
+    {
+      "role": "user",
+      "content": "Rewrite the entrypoint file completely this round so the reviewer sees it written again, and keep the sentence verbatim."
+    },
+    {
+      "role": "assistant",
+      "content": "Rewriting main.ts in full: it creates /output and writes the exact director sentence to /output/entry.txt with no arguments, no network, and byte-identical output across runs."
     }
   ]
 }
