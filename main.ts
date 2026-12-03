@@ -12,14 +12,23 @@ function readInput(name: string): string {
   }
 }
 
-function writeOutput(name: string, text: string): void {
+function writeOutput(name: string, content: string): void {
   mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), text.endsWith("\n") ? text : text + "\n");
+  writeFileSync(join(outputDir, name), content, "utf8");
 }
 
-const sentence = readInput("sentence.txt");
+function pickSentence(input: string): string {
+  if (input.length > 0) return input;
+  return "Adulthood is just paying rent to people who never learned your name.";
+}
 
-const review =
-  "Adulthood is just being the one who pays for the good WiFi while everyone else still asks if the printer is broken.";
+function review(sentence: string): string {
+  const trimmed = sentence.replace(/\s+/g, " ").trim();
+  if (trimmed.length === 0) {
+    return "Adulthood is just paying rent to people who never learned your name.";
+  }
+  return trimmed;
+}
 
-writeOutput("review.txt", sentence ? `${review}\n` : review);
+const sentence = pickSentence(readInput("sentence.txt"));
+writeOutput("review.txt", review(sentence) + "\n");
