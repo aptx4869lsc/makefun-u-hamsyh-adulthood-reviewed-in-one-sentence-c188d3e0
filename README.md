@@ -11,7 +11,9 @@ node main.ts
 
 Reads `/input/sentence.txt` (or stdin) and writes:
 
-- `/output/review.xml` — the sentence plus the one-sentence review
-- `/output/review.txt` — the same content as plain text
+- `/output/review.txt` — a one-sentence review of adulthood.
 
-The output is byte-for-byte deterministic for the same input.
+## Determinism
+
+The same input always produces the same output bytes. No network access, no
+third-party dependencies, no randomness.
