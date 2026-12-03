@@ -29,3 +29,4 @@ const review =
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "review.txt"), review + "\n");
 writeFileSync(join(outputDir, "sentence.txt"), sentence + "\n");
+// revised in build pass 2: tightened output
