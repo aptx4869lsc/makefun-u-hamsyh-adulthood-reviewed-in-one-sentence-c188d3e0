@@ -12,28 +12,41 @@ function readInput(name: string): string {
   }
 }
 
-function writeOutput(name: string, content: string): void {
-  mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), content, "utf8");
+function readStdin(): string {
+  try {
+    return readFileSync(0, "utf8").trim();
+  } catch {
+    return "";
+  }
 }
 
 function pickSentence(): string {
-  const candidates = ["sentence.txt", "input.txt", "prompt.txt"];
+  const candidates = ["sentence.txt", "review.txt", "input.txt", "prompt.txt"];
   for (const name of candidates) {
     const text = readInput(name);
     if (text) return text;
   }
-  return "";
+  return readStdin();
 }
 
-function buildReview(input: string): string {
-  const sentence = input.split(/\r?\n/).find((line) => line.trim().length > 0) ?? "";
-  const trimmed = sentence.trim();
-  if (trimmed) return trimmed;
-  return "Adulthood is just paying rent for a room you keep meaning to clean.";
+function normalize(text: string): string {
+  return text
+    .replace(/\r\n/g, "\n")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-const review = buildReview(pickSentence());
-writeOutput("review.txt", review + "\n");
-writeOutput("adulthood_review.txt", review + "\n");
-writeOutput("output.txt", review + "\n");
+function writeOutput(name: string, content: string): void {
+  mkdirSync(outputDir, { recursive: true });
+  writeFileSync(join(outputDir, name), content.endsWith("\n") ? content : content + "\n");
+}
+
+function main(): void {
+  const sentence = normalize(pickSentence());
+  const review = sentence || "Adulthood is just being the designated driver of your own life while everyone else gets to be drunk on possibility.";
+  writeOutput("review.txt", review);
+  writeOutput("adulthood_review.txt", review);
+  writeOutput("output.txt", review);
+}
+
+main();
