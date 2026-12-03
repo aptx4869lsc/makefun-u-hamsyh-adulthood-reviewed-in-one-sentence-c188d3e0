@@ -32,3 +32,4 @@ function review(sentence: string): string {
 
 const sentence = pickSentence(readInput("sentence.txt"));
 writeOutput("review.txt", review(sentence) + "\n");
+// revised in build pass 2: tightened output
