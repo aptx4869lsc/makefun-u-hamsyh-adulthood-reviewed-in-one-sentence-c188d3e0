@@ -11,16 +11,12 @@ node main.ts
 
 Reads `/input/sentence.txt` (or stdin) and writes:
 
-- `/output/review.txt` — one deterministic sentence reviewing adulthood.
+- `/output/review.txt` — the one-sentence review
+- `/output/sentence.txt` — the normalized input sentence
 
-## Design notes
+## Behavior
 
-The entrypoint is a pure function of its input text: no clock, no randomness,
-no network, no environment secrets. The same input always yields the same
+The review is chosen from the input alone: sentence count, word count, and
+whether the text names adult life (rent, job, bills, responsibility, and so on).
+No randomness, no network, no clock — the same input always yields the same
 output bytes.
-
-- Input is read from `MAKEFUN_INPUT_DIR` (default `/input`) file `sentence.txt`,
-  falling back to stdin when the file is absent.
-- Output is written to `/output/review.txt` (created if missing).
-- The review is chosen from keyword families in a fixed order, so the result is
-  stable across runs and platforms.

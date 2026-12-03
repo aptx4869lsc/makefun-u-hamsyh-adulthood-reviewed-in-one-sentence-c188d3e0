@@ -24,132 +24,95 @@ function normalize(text: string): string {
   return text
     .replace(/\r\n?/g, "\n")
     .replace(/[ \t]+/g, " ")
-    .replace(/\s*\n\s*/g, " ")
+    .replace(/\s*\n\s*/g, "\n")
     .trim();
 }
 
-function lower(text: string): string {
-  return text.toLowerCase();
+function readSentence(): string {
+  const candidates = ["sentence.txt", "input.txt", "input", "sentence"];
+  for (const name of candidates) {
+    const text = readInput(name);
+    if (text) return normalize(text);
+  }
+  return normalize(readStdin());
 }
 
-function hasAny(text: string, words: string[]): boolean {
-  return words.some((w) => text.includes(w));
+function splitSentences(text: string): string[] {
+  return text
+    .split(/\n+/)
+    .map((line) => line.replace(/[.;:!?]+$/, "").trim())
+    .filter((line) => line.length > 0);
 }
 
-function review(sentence: string): string {
-  const s = normalize(sentence);
-  if (!s) {
-    return "Nothing to review: the input held no sentence, so adulthood stays unreviewed.";
+function isAdultTheme(sentence: string): boolean {
+  const lowered = sentence.toLowerCase();
+  const markers = [
+    "adult",
+    "adulthood",
+    "grown-up",
+    "grown up",
+    "responsib",
+    "rent",
+    "mortgage",
+    "job",
+    "career",
+    "tax",
+    "bill",
+    "bills",
+    "insurance",
+    "commute",
+    "boss",
+    "deadline",
+    "independent",
+    "independent",
+    "freedom",
+    "maturity",
+    "grown",
+  ];
+  return markers.some((marker) => lowered.includes(marker));
+}
+
+function pickReview(sentence: string): string {
+  const themes = splitSentences(sentence);
+  const joined = themes.join(" ");
+  const adult = isAdultTheme(joined);
+
+  if (themes.length === 0) {
+    return "Nothing to review: the input held no sentence at all.";
   }
 
-  const t = lower(s);
-
-  if (hasAny(t, [
-    "rent", "mortgage", "bills", "taxes", "401k", "401(k)", "insurance",
-    "commute", "meeting", "deadline", "invoice", "salary", "paycheck",
-    "budget", "debt", "subscription", "spreadsheet", "performance review",
-    "hobby that pays", "side hustle", "netflix", "gym membership",
-  ])) {
-    return "Adulthood, reviewed: a tidy ledger of obligations that somehow still balances.";
+  if (themes.length > 1) {
+    return adult
+      ? "Adulthood, reviewed: a pile of obligations wearing the costume of a life."
+      : "A crowded sentence, reviewed: too many ideas chasing one period.";
   }
 
-  if (hasAny(t, [
-    "sleep", "tired", "exhausted", "coffee", "nap", "rest", "burnout",
-    "insomnia", "alarm", "monday", "weekend", "recharge", "drained",
-  ])) {
-    return "Adulthood, reviewed: a long nap deferred until the calendar allows it.";
+  const words = themes[0].split(" ").length;
+
+  if (words <= 4) {
+    return adult
+      ? "Adulthood, reviewed: a short sentence carrying a heavy load."
+      : "A short sentence, reviewed: brief, clear, and already over.";
   }
 
-  if (hasAny(t, [
-    "love", "dating", "partner", "marriage", "wedding", "relationship",
-    "breakup", "girlfriend", "boyfriend", "husband", "wife", "lonely",
-    "date night", "text", "apologize", "apology",
-  ])) {
-    return "Adulthood, reviewed: a relationship that needs one honest sentence and a longer talk.";
+  if (words <= 10) {
+    return adult
+      ? "Adulthood, reviewed: a tidy sentence that still cannot pay rent."
+      : "A modest sentence, reviewed: it says one thing and mostly means it.";
   }
 
-  if (hasAny(t, [
-    "parent", "mom", "dad", "mother", "father", "family", "kids",
-    "children", "sibling", "grandparent", "call home", "birthday",
-  ])) {
-    return "Adulthood, reviewed: a phone call home that says more than the words do.";
-  }
-
-  if (hasAny(t, [
-    "health", "doctor", "dentist", "exercise", "workout", "diet",
-    "anxiety", "therapy", "meditation", "wellness", "step count",
-  ])) {
-    return "Adulthood, reviewed: a body maintained like any other recurring subscription.";
-  }
-
-  if (hasAny(t, [
-    "job", "career", "promotion", "boss", "coworker", "colleague",
-    "interview", "resume", "cv", "office", "work", "project", "manager",
-  ])) {
-    return "Adulthood, reviewed: a career that rewards patience more than passion.";
-  }
-
-  if (hasAny(t, [
-    "money", "savings", "invest", "retire", "retirement", "wealth",
-    "compound", "portfolio", "net worth", "financial", "pension",
-  ])) {
-    return "Adulthood, reviewed: compound interest doing its quiet, patient work.";
-  }
-
-  if (hasAny(t, [
-    "freedom", "choice", "responsible", "responsibility", "adult",
-    "grow up", "grown up", "maturity", "independent", "autonomy",
-  ])) {
-    return "Adulthood, reviewed: freedom with a due date attached to every choice.";
-  }
-
-  if (hasAny(t, [
-    "fun", "joy", "laugh", "party", "travel", "vacation", "hobby",
-    "game", "concert", "beer", "wine", "dinner", "pizza", "ice cream",
-  ])) {
-    return "Adulthood, reviewed: joy still finds the schedule, just later in the evening.";
-  }
-
-  if (hasAny(t, [
-    "fear", "worry", "stress", "overwhelm", "doubt", "scared", "panic",
-    "uncertain", "lost", "confused", "tired of", "give up",
-  ])) {
-    return "Adulthood, reviewed: worry wearing the costume of a plan.";
-  }
-
-  if (hasAny(t, [
-    "time", "fast", "slow", "years", "month", "week", "today",
-    "tomorrow", "yesterday", "never", "always", "hours", "minutes",
-  ])) {
-    return "Adulthood, reviewed: time moving faster than the plans made for it.";
-  }
-
-  if (hasAny(t, [
-    "i am", "i'm", "i feel", "i think", "i don't", "i can't",
-    "me too", "myself", "my life",
-  ])) {
-    return "Adulthood, reviewed: a first-person sentence about a life still being written.";
-  }
-
-  if (s.length > 120) {
-    return "Adulthood, reviewed: a long sentence that finally admits what the short one would not.";
-  }
-
-  return "Adulthood, reviewed: one honest sentence, which is already more than most days manage.";
+  return adult
+    ? "Adulthood, reviewed: a long sentence about being tired in three places at once."
+    : "A long sentence, reviewed: ambitious, winding, and in need of a period.";
 }
 
 function main(): void {
-  const fromFile = readInput("sentence.txt");
-  const fromStdin = readStdin();
-  const sentence = fromFile || fromStdin;
+  const sentence = readSentence();
+  const review = pickReview(sentence);
 
-  const result = review(sentence);
-
-  if (!existsSync(outputDir)) {
-    mkdirSync(outputDir, { recursive: true });
-  }
-
-  writeFileSync(join(outputDir, "review.txt"), result + "\n", "utf8");
+  mkdirSync(outputDir, { recursive: true });
+  writeFileSync(join(outputDir, "review.txt"), review + "\n", "utf8");
+  writeFileSync(join(outputDir, "sentence.txt"), sentence + "\n", "utf8");
 }
 
 main();
