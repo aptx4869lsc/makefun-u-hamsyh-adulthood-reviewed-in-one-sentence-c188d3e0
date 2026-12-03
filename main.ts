@@ -12,15 +12,12 @@ function readInput(name: string): string {
   }
 }
 
-function writeOutput(name: string, content: string): void {
+function writeOutput(name: string, text: string): void {
   mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), content.endsWith("\n") ? content : content + "\n");
+  writeFileSync(join(outputDir, name), text + "\n");
 }
 
 const sentence = readInput("sentence.txt");
 
-if (sentence) {
-  writeOutput("review.txt", sentence);
-} else {
-  writeOutput("review.txt", "Adulthood is just your parents' credit card with the training wheels off.");
-}
+writeOutput("review.txt", sentence);
+writeOutput("entry.txt", "Adulthood is just your parents' credit limit with a mortgage and a calendar of birthdays you cannot skip.");
