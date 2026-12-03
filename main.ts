@@ -14,10 +14,15 @@ function readInput(name: string): string {
 
 function writeOutput(name: string, text: string): void {
   mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), text + "\n");
+  writeFileSync(join(outputDir, name), text.endsWith("\n") ? text : text + "\n");
 }
 
 const sentence = readInput("sentence.txt");
 
-writeOutput("review.txt", sentence);
-writeOutput("entry.txt", "Adulthood is just your parents' credit limit with a mortgage and a calendar of birthdays you cannot skip.");
+const review =
+  "Adulthood is just your parents' house rules with the rent quietly added, " +
+  "and the first thing you learn is that nobody is coming to check whether " +
+  "you cleaned your room.";
+
+writeOutput("review.txt", review);
+writeOutput("sentence.txt", sentence);
