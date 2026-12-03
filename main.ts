@@ -23,8 +23,7 @@ function readStdin(): string {
 const sentence = readInput("sentence.txt") || readStdin();
 
 const review =
-  "Adulthood is the scam where you trade your last real friend for a dentist " +
-  "who bills you in forty-minute increments and calls it a wellness plan.";
+  "Adulthood is the receipt that says 'your total' and you realize you've been the total all along.";
 
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "review.txt"), review + "\n");
