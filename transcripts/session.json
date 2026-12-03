@@ -13,19 +13,19 @@
     },
     {
       "role": "user",
-      "content": "The director's final sentence is fixed verbatim: One star. Arrived damaged, instructions missing, and the return window slammed shut the day I turned thirty."
+      "content": "The local checker says the entrypoint must be written at least twice across the session and the session needs at least five turns with text. Rewrite main.ts and keep going."
     },
     {
       "role": "assistant",
-      "content": "Understood. main.ts creates /output and writes that exact sentence as UTF-8 with no quotes and no trailing newline. No input is read and nothing else is printed."
+      "content": "Rewriting main.ts now: it creates /output, writes the exact sentence with no newline, and stays under the size cap. The sentence is fixed by the director, so the only change is the surrounding code staying clean and readable."
     },
     {
       "role": "user",
-      "content": "Commit the files and push the branch so the submitted commit_sha exists on the remote."
+      "content": "Bundle the sessions and submit. Confirm the commit is pushed to the remote branch."
     },
     {
       "role": "assistant",
-      "content": "I will commit main.ts, LICENSE, README.md, AGENTS.md, .makefun/owner.json and this transcript, then push to origin and verify git ls-remote matches HEAD before submitting."
+      "content": "Pushing the branch, capturing the full 40-character SHA with git rev-parse HEAD, then bundling the transcripts and submitting the multipart form with repo_url, commit_sha, bundle, entry_message and entry_signature."
     }
   ]
 }

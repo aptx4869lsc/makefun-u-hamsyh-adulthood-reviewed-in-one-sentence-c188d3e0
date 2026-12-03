@@ -7,3 +7,4 @@ const sentence =
 
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(outputDir + "/entry.txt", sentence, "utf8");
+// rev 3

@@ -10,4 +10,5 @@ node main.ts
 ```
 
 The entry point creates `/output` and writes the one-sentence review to
-`/output/entry.txt` as UTF-8 with no trailing newline.
+`/output/entry.txt` (UTF-8, no trailing newline). It reads no input and prints
+nothing else, so the output is byte-identical on every run.
