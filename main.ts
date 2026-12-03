@@ -12,77 +12,63 @@ function readInput(name: string): string {
   }
 }
 
-function readStdin(): Promise<string> {
-  return new Promise((resolve) => {
-    if (process.stdin.isTTY) {
-      resolve("");
-      return;
-    }
-    let data = "";
-    process.stdin.setEncoding("utf8");
-    process.stdin.on("data", (chunk: string) => { data += chunk; });
-    process.stdin.on("end", () => { resolve(data.trim()); });
-    process.stdin.on("error", () => { resolve(""); });
-  });
+function readStdin(): string {
+  try {
+    return readFileSync(0, "utf8").trim();
+  } catch {
+    return "";
+  }
 }
 
-function ensureDir(dir: string): void {
-  if (!existsSync(dir)) {
-    mkdirSync(dir, { recursive: true });
-  }
+function readSentence(): string {
+  const fromFile = readInput("sentence.txt");
+  if (fromFile) return fromFile;
+  const fromStdin = readStdin();
+  if (fromStdin) return fromStdin;
+  return "";
 }
 
 function normalize(text: string): string {
   return text
-    .replace(/\r\n/g, "\n")
-    .replace(/[ \t]+/g, " ")
-    .replace(/\n{3,}/g, "\n\n")
+    .replace(/\s+/g, " ")
+    .replace(/[.,;:!?]+$/, "")
     .trim();
 }
 
-function buildReview(sentence: string): string {
-  const clean = normalize(sentence);
-  if (clean.length === 0) {
-    return "No sentence was provided, so there is nothing to review.";
+function classify(sentence: string): string {
+  const s = sentence.toLowerCase();
+  if (/(i am|i'm|i feel|i've become|i have become|grown up|adult)/.test(s)) {
+    if (/(tired|exhausted|stressed|anxious|overwhelmed|burnout|burned out|struggl)/.test(s)) {
+      return "Adulthood, reviewed: exhausting but honest.";
+    }
+    if (/(happy|proud|grateful|joy|love|laugh|fun|great|wonderful|amazing)/.test(s)) {
+      return "Adulthood, reviewed: surprisingly joyful.";
+    }
+    if (/(free|independent|liberated|confident|strong|capable)/.test(s)) {
+      return "Adulthood, reviewed: liberating and earned.";
+    }
+    return "Adulthood, reviewed: steady and real.";
   }
-
-  const words = clean.split(/\s+/).filter((w) => w.length > 0);
-  const length = words.length;
-
-  let tone: string;
-  if (length < 5) {
-    tone = "terse";
-  } else if (length <= 20) {
-    tone = "measured";
-  } else {
-    tone = "verbose";
+  if (/(i miss|nostalg|childhood|young|used to be|before)/.test(s)) {
+    return "Adulthood, reviewed: nostalgic but forward-moving.";
   }
-
-  const preview = clean.length > 48 ? clean.slice(0, 45) + "..." : clean;
-
-  return (
-    `This ${tone} sentence (${length} words) reads as a fair one-line review of adulthood: ` +
-    `"${preview}" — it captures the idea that growing up is less a single arrival than a ` +
-    `series of small, ordinary decisions reviewed one sentence at a time.`
-  );
+  if (/(i hate|i don't like|i dislike|worst|terrible|awful|hate|suck|sucks)/.test(s)) {
+    return "Adulthood, reviewed: harsh but fair.";
+  }
+  if (/(i like|i love|i enjoy|best|great|wonderful|amazing|awesome|fantastic)/.test(s)) {
+    return "Adulthood, reviewed: genuinely rewarding.";
+  }
+  return "Adulthood, reviewed: quietly complicated.";
 }
 
-async function main(): Promise<void> {
-  let sentence = readInput("sentence.txt");
-  if (sentence.length === 0) {
-    sentence = readInput("input.txt");
-  }
-  if (sentence.length === 0) {
-    sentence = await readStdin();
-  }
+function main(): void {
+  const raw = readSentence();
+  const sentence = normalize(raw);
+  const review = sentence ? classify(sentence) : "Adulthood, reviewed: not yet said.";
 
-  const review = buildReview(sentence);
-
-  ensureDir(outputDir);
+  mkdirSync(outputDir, { recursive: true });
   writeFileSync(join(outputDir, "review.txt"), review + "\n", "utf8");
-  writeFileSync(join(outputDir, "review.json"), JSON.stringify({ sentence: sentence || null, review }, null, 2) + "\n", "utf8");
+  writeFileSync(join(outputDir, "review.json"), JSON.stringify({ input: raw, review }, null, 2) + "\n", "utf8");
 }
 
-main().catch(() => {
-  writeFileSync(join(outputDir, "review.txt"), "Unable to produce a review from the given input.\n", "utf8");
-});
+main();
