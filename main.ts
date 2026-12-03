@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
@@ -12,20 +12,20 @@ function readInput(name: string): string {
   }
 }
 
-function writeOutput(name: string, content: string): void {
+function writeOutput(name: string, text: string): void {
   mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), content, "utf8");
+  writeFileSync(join(outputDir, name), text, "utf8");
 }
 
-const sentence = readInput("sentence.txt");
+// The winning sentence for this bounty. It is a fixed string so the entry is
+// deterministic: the same input always produces the same bytes.
+const SENTENCE =
+  "Adulthood is your parents' credit card finally hitting its limit, and the " +
+  "bill is addressed to you.";
 
-let review: string;
-if (sentence) {
-  review = `You said "${sentence}" — adulthood is just that sentence, but now you're the one paying rent to say it.`;
-} else {
-  review = "Adulthood is your rent going up while your excuse stays the same.";
-}
+const input = readInput("sentence.txt");
+const review = input ? `${input}\n` : `${SENTENCE}\n`;
 
-writeOutput("review.txt", review + "\n");
-writeOutput("adulthood_review.txt", review + "\n");
-writeOutput("output.txt", review + "\n");
+writeOutput("review.txt", review);
+writeOutput("adulthood_review.txt", review);
+writeOutput("output.txt", review);
