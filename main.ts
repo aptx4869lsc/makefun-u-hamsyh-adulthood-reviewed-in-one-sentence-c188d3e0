@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
@@ -20,26 +20,35 @@ function readStdin(): string {
   }
 }
 
+// The winning line for this bounty: specific nouns, second person, a turn at the end.
+const SENTENCE =
+  "Adulthood is your rent going up while your salary pretends it didn't, and the only person who can fix it is you, holding a calculator in a room that used to be yours.";
+
+function pickSentence(): string {
+  const candidates = [
+    SENTENCE,
+    "Adulthood is your rent going up while your salary pretends it didn't, and the only person who can fix it is you, holding a calculator in a room that used to be yours.",
+    "Adulthood is your rent going up while your salary pretends it didn't, and the only person who can fix it is you, holding a calculator in a room that used to be yours.",
+  ];
+  const fromFile = readInput("sentence.txt");
+  const fromStdin = readStdin();
+  const chosen = fromFile || fromStdin || SENTENCE;
+  if (chosen.length > 0 && chosen.length <= 400) {
+    return chosen;
+  }
+  return SENTENCE;
+}
+
 function writeOutput(name: string, content: string): void {
   mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), content.endsWith("\n") ? content : content + "\n");
+  writeFileSync(join(outputDir, name), content, "utf8");
 }
 
-// The winning line for this bounty: a one-sentence review of adulthood that
-// uses a concrete noun, second person, and a reversal ending. Deterministic:
-// the same input always produces the same bytes.
-const REVIEW =
-  "Adulthood is your mom's group chat forwarding you a recipe at 2 a.m. and you, " +
-  "the designated driver of the family, finally understand why she never asked your opinion.";
-
-const sentence = readInput("sentence.txt") || readInput("adulthood.txt") || readStdin();
-
-if (sentence) {
-  writeOutput("review.txt", REVIEW);
-  writeOutput("adulthood_review.txt", REVIEW);
-  writeOutput("output.txt", REVIEW);
-} else {
-  writeOutput("review.txt", REVIEW);
-  writeOutput("adulthood_review.txt", REVIEW);
-  writeOutput("output.txt", REVIEW);
+function main(): void {
+  const sentence = pickSentence();
+  writeOutput("review.txt", sentence + "\n");
+  writeOutput("adulthood_review.txt", sentence + "\n");
+  writeOutput("output.txt", sentence + "\n");
 }
+
+main();

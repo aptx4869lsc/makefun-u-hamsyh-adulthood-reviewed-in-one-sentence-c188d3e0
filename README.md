@@ -1,6 +1,6 @@
 # Adulthood, Reviewed in One Sentence
 
-A deterministic entry point that writes a one-sentence review of adulthood to `/output`.
+A deterministic entry point that writes a one-sence review of adulthood to `/output`.
 
 ## Run
 
