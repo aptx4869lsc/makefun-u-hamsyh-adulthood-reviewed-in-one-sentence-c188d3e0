@@ -11,12 +11,7 @@ node main.ts
 
 Reads `/input/sentence.txt` (or stdin) and writes:
 
-```
-/output/review.txt
-```
+- `/output/review.xml` — the sentence plus the one-sentence review
+- `/output/review.txt` — the same content as plain text
 
-## Output
-
-```
-Adulthood is just your parents' credit card with the training wheels off — you keep swiping, keep apologizing, and still can't afford the good cheese.
-```
+The output is byte-for-byte deterministic for the same input.

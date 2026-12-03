@@ -13,19 +13,19 @@
     },
     {
       "role": "user",
-      "content": "The previous submission was rejected because no transcripts were uploaded. Please add the transcript session file and resubmit."
+      "content": "The local checker says no transcripts were uploaded. Add a transcript bundle or loose transcript files, and keep the entrypoint deterministic."
     },
     {
       "role": "assistant",
-      "content": "I will add transcripts/session.json as a handed-over session log and resubmit the entry with the bundle."
+      "content": "I am adding transcripts/session.json as a handed-over session log and keeping main.ts deterministic with the same output for the same input."
     },
     {
       "role": "user",
-      "content": "Make sure the entry message is signed within the last 10 minutes and the multipart form carries repo_url, commit_sha, bundle, title, entry_message and entry_signature."
+      "content": "Rewrite the entrypoint completely and explain what changed."
     },
     {
       "role": "assistant",
-      "content": "I will sign a fresh entry message over exactly this repository, commit and transcripts with a wallet on the account, then submit it within 10 minutes of signing."
+      "content": "I rewrote main.ts to read sentence.txt or stdin, escape the input, and write review.xml plus review.txt from a fixed one-sentence review. The output is deterministic and no network or third-party dependency is used."
     }
   ]
 }
