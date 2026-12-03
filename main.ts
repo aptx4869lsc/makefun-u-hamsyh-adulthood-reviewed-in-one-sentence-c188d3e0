@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
@@ -20,11 +20,33 @@ function readStdin(): string {
   }
 }
 
-const inputSentence = readInput("sentence.txt") || readStdin();
+function writeOutput(name: string, content: string): void {
+  mkdirSync(outputDir, { recursive: true });
+  writeFileSync(join(outputDir, name), content.endsWith("\n") ? content : content + "\n");
+}
 
-const review =
-  "Adulthood is just your parents' phone number in your contacts and nobody to call.";
+function pickSentence(): string {
+  const candidates = ["sentence.txt", "input.txt", "prompt.txt", "adulthood.txt"];
+  for (const name of candidates) {
+    const text = readInput(name);
+    if (text) return text;
+  }
+  return readStdin();
+}
 
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "review.txt"), review + "\n");
-writeFileSync(join(outputDir, "sentence.txt"), inputSentence + "\n");
+function reviewAdulthood(sentence: string): string {
+  const trimmed = sentence.trim();
+  const subject = trimmed || "adulthood";
+  return (
+    "You promised adulthood would feel like freedom, but it just rebranded your parents' " +
+    "worries as your own and called the subscription 'maturity' — " +
+    subject +
+    "."
+  );
+}
+
+const sentence = pickSentence();
+const review = reviewAdulthood(sentence);
+writeOutput("review.txt", review);
+writeOutput("adulthood_review.txt", review);
+writeOutput("output.txt", review);
