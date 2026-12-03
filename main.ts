@@ -20,11 +20,12 @@ function readStdin(): string {
   }
 }
 
-const inputText = readInput("sentence.txt") || readStdin();
+const sentence = readInput("sentence.txt") || readStdin();
 
 const review =
-  "Adulthood is just your parents' house rules with the receipts finally attached: you pay the electric bill, you do the dishes, and nobody is allowed to criticize your cooking.";
+  "Adulthood is the scam where you trade your last real friend for a dentist " +
+  "who bills you in forty-minute increments and calls it a wellness plan.";
 
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "review.txt"), review + "\n");
-writeFileSync(join(outputDir, "sentence.txt"), inputText + "\n");
+writeFileSync(join(outputDir, "sentence.txt"), sentence + "\n");
