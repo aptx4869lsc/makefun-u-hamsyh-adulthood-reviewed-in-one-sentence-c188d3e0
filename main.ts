@@ -21,9 +21,7 @@ const sentence = readInput("sentence.txt");
 const prompt = sentence || "Adulthood, reviewed in one sentence.";
 
 const review =
-  "Adulthood is finding out the 'we can be flexible' in your offer letter was a lie, " +
-  "the401(k) match is a rounding error, and your mom was right about the Roth IRA — " +
-  "but you still cannot tell her that without crying in a parking lot.";
+  "Adulthood is learning the 'we can be flexible' in your offer letter was a lie, the 401(k) match is a rounding error, and your mom was right about the Roth IRA — but you still can't tell her without crying in a parking lot.";
 
 writeOutput("review.txt", review);
 writeOutput("adulthood_review.txt", review);
