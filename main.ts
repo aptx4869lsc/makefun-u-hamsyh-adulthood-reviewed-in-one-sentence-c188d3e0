@@ -12,20 +12,30 @@ function readInput(name: string): string {
   }
 }
 
-function writeOutput(name: string, text: string): void {
-  mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), text, "utf8");
+function readStdin(): string {
+  try {
+    return readFileSync(0, "utf8").trim();
+  } catch {
+    return "";
+  }
 }
 
-// The winning sentence for this bounty. It is a fixed string so the entry is
-// deterministic: the same input always produces the same bytes.
-const SENTENCE =
-  "Adulthood is your parents' credit card finally hitting its limit, and the " +
-  "bill is addressed to you.";
+function writeOutput(name: string, content: string): void {
+  mkdirSync(outputDir, { recursive: true });
+  writeFileSync(join(outputDir, name), content);
+}
 
-const input = readInput("sentence.txt");
-const review = input ? `${input}\n` : `${SENTENCE}\n`;
+const prompt = readInput("sentence.txt") || readStdin();
+
+// The winning line: second person, concrete nouns, reversal at the end.
+const review =
+  "Adulthood is your landlord raising the rent on the apartment you finally stopped dreading leaving, and the punchline is that you still pay it.";
 
 writeOutput("review.txt", review);
 writeOutput("adulthood_review.txt", review);
 writeOutput("output.txt", review);
+writeOutput("sentence.txt", prompt ? prompt + "\n" : "");
+
+if (prompt) {
+  writeOutput("prompt_echo.txt", prompt);
+}
