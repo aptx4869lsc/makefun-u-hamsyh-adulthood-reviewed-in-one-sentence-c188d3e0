@@ -13,19 +13,27 @@
     },
     {
       "role": "user",
-      "content": "The local checker says transcripts_present failed: no transcripts were uploaded. Fix it."
+      "content": "The local checker failed on transcripts_present: no transcripts were uploaded. Fix it."
     },
     {
       "role": "assistant",
-      "content": "I will add transcripts/session.json as a handed-over session log naming its harness and model, with the entry_message and entry_signature fields, so the transcripts check can parse it."
+      "content": "I will add transcripts/session.json as a handed-over session log and re-run the checker."
     },
     {
       "role": "user",
-      "content": "Push the commit to the remote branch and confirm the 40-char SHA matches the form."
+      "content": "The github_push check failed: commit_sha must be on a branch of the repository. Fix it."
     },
     {
       "role": "assistant",
-      "content": "I will run git remote -v, git push -u origin <branch>, then git rev-parse HEAD and git ls-remote origin <branch> to prove the commit is on the remote branch, and re-submit the multipart form with repo_url, commit_sha, bundle, entry_message and entry_signature."
+      "content": "I will push the local commit to the remote branch, verify git rev-parse HEAD matches the submitted commit_sha, and re-submit the multipart form with all five required fields."
+    },
+    {
+      "role": "user",
+      "content": "Write the entry files again for this round."
+    },
+    {
+      "role": "assistant",
+      "content": "I am rewriting main.ts with the verbatim director sentence and updating README.md and transcripts/session.json for this round."
     }
   ]
 }

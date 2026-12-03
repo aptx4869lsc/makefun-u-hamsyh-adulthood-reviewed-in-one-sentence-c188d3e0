@@ -10,4 +10,10 @@ node main.ts
 ```
 
 The entry point writes the director's one-sentence review to `/output/entry.txt`.
-Deterministic: the same bytes on every run.
+
+## Files
+
+- `main.ts` — entry point (node22)
+- `LICENSE` — MIT
+- `.makefun/owner.json` — wallet claim file
+- `transcripts/session.json` — handed-over session log
