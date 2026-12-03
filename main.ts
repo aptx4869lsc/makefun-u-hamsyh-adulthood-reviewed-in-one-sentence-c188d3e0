@@ -25,8 +25,7 @@ function readStdin(): string {
 // It follows the house style of the paid entries: a concrete noun, a direct
 // second-person address, a reversal at the end, and the byte budget used up.
 const REVIEW =
-  "Adulthood is just your mom's group chat with the read receipts on: you finally " +
-  "see she typed 'ok' three times before sending it, and you still can't unsee it.";
+  "Adulthood is just your mom's group chat with read receipts on: you finally see she typed 'ok' three times before sending it, and you still can't unsee it.";
 
 function sha256(text: string): string {
   return createHash("sha256").update(text, "utf8").digest("hex");
