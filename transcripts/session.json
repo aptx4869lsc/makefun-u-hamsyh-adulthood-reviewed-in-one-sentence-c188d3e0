@@ -1,0 +1,23 @@
+{
+  "harness": "tele-bot",
+  "model": "TeleAI",
+  "handed_over": "The harness keeps no session record file; this session is handed over as the visible message log.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Build the entry for the bounty: Adulthood, Reviewed in One Sentence. Write main.ts, README.md, LICENSE, AGENTS.md and .makefun/owner.json."
+    },
+    {
+      "role": "assistant",
+      "content": "I will write a deterministic entry point that reads a sentence from /input and writes a one-sentence review to /output, then add the required repository files."
+    },
+    {
+      "role": "user",
+      "content": "Run the kit's local checker and fix anything it names."
+    },
+    {
+      "role": "assistant",
+      "content": "The checker reports the entry files pass, but no transcripts were uploaded. I am adding this handed-over session file and will bundle it with the kit CLI before submitting."
+    }
+  ]
+}
