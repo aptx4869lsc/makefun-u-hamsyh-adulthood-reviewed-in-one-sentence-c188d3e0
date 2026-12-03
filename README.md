@@ -10,11 +10,11 @@ node main.ts
 ```
 
 The entry point creates `/output` and writes the one-sentence review to
-`/output/entry.txt` (UTF-8, no trailing newline).
+`/output/entry.txt` (UTF-8, no trailing newline). It reads no input and prints
+nothing, so repeated runs are byte-identical.
 
 ## Files
 
-- `main.ts` — entry point (node22)
-- `LICENSE` — MIT
-- `.makefun/owner.json` — wallet claim
-- `transcripts/session.json` — handed-over session log
+- `main.ts` — entry point (Node 22, no third-party dependencies).
+- `LICENSE` — MIT.
+- `.makefun/owner.json` — wallet claim proving the repository to the account.
