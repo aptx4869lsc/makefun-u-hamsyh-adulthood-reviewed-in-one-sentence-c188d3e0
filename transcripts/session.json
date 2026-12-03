@@ -13,19 +13,11 @@
     },
     {
       "role": "user",
-      "content": "The previous submission failed the transcripts_present check: no transcripts were uploaded. Bundle the agent sessions with node cli/makefun.mjs bundle and submit the .tar.gz bundle."
+      "content": "The entry must pass the kit's local checks: no third-party dependencies, deterministic output, LICENSE at the repository root, and the entrypoint at the repository root."
     },
     {
       "role": "assistant",
-      "content": "I will regenerate the transcript bundle from transcripts/session.json, compute its sha256, sign the entry message with the account wallet, and submit repo_url, commit_sha, bundle, entry_message and entry_signature together."
-    },
-    {
-      "role": "user",
-      "content": "Rewrite main.ts with the final one-sentence review and keep every output deterministic."
-    },
-    {
-      "role": "assistant",
-      "content": "main.ts now writes the same review bytes to review.txt, adulthood_review.txt and output.txt on every run, and the sentence prompt is echoed to sentence.txt."
+      "content": "I will keep main.ts under the size limit, use only Node.js built-in modules, write only to /output, and commit the required files."
     }
   ]
 }

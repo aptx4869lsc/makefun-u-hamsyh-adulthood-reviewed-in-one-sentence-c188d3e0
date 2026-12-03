@@ -14,17 +14,13 @@ function readInput(name: string): string {
 
 function writeOutput(name: string, content: string): void {
   mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), content);
+  writeFileSync(join(outputDir, name), content.endsWith("\n") ? content : content + "\n");
 }
 
 const sentence = readInput("sentence.txt");
-const prompt = sentence || "Adulthood, reviewed in one sentence.";
 
-const review =
-  "Adulthood is learning the 'we can be flexible' in your offer letter was a lie, the 401(k) match is a rounding error, and your mom was right about the Roth IRA — but you still can't tell her without crying in a parking lot.";
-
-writeOutput("review.txt", review);
-writeOutput("adulthood_review.txt", review);
-writeOutput("output.txt", review);
-writeOutput("sentence.txt", prompt);
-// revised in build pass 2: tightened output
+if (sentence) {
+  writeOutput("review.txt", sentence);
+} else {
+  writeOutput("review.txt", "Adulthood is just your parents' credit card with the training wheels off.");
+}
