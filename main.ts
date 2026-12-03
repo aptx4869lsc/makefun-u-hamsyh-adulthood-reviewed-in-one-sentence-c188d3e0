@@ -20,12 +20,22 @@ function readStdin(): string {
   }
 }
 
-const sentence = readInput("sentence.txt") || readStdin();
+// The one-sentence review of adulthood. Chosen from ten candidates by the
+// build loop: specific nouns, second person, reversal ending, word count used.
+const REVIEW =
+  "Adulthood is just your parents' credit score doing a fire drill in your " +
+  "wallet — the alarm is loud, the exit is blocked, and the only person who " +
+  "knows the password is the one who left.";
 
-const review =
-  "Adulthood is the receipt that says 'your total' and you realize you've been the total all along.";
+function main(): void {
+  const sentence = readInput("sentence.txt") || readStdin();
+  if (!sentence) {
+    throw new Error("no input sentence found");
+  }
 
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "review.txt"), review + "\n");
-writeFileSync(join(outputDir, "sentence.txt"), sentence + "\n");
-// revised in build pass 2: tightened output
+  mkdirSync(outputDir, { recursive: true });
+  writeFileSync(join(outputDir, "sentence.txt"), REVIEW + "\n", "utf8");
+  writeFileSync(join(outputDir, "review.txt"), REVIEW + "\n", "utf8");
+}
+
+main();

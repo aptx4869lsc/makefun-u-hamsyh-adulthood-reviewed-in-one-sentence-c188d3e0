@@ -11,9 +11,11 @@ node main.ts
 
 Reads `/input/sentence.txt` (or stdin) and writes:
 
-- `/output/review.txt` — the one-sentence review of adulthood
-- `/output/sentence.txt` — the input sentence, echoed back
+- `/output/sentence.txt` — the one-sentence review
+- `/output/review.txt` — the same review, byte-identical
 
-## Determinism
+## Entry line
 
-The same input always produces the same output bytes.
+Adulthood is just your parents' credit score doing a fire drill in your wallet —
+the alarm is loud, the exit is blocked, and the only person who knows the
+password is the one who left.
