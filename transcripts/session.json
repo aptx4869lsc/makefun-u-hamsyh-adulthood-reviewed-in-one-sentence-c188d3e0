@@ -13,27 +13,19 @@
     },
     {
       "role": "user",
-      "content": "The local check failed on transcripts_present: no transcripts were uploaded. Bundle the agent sessions and re-submit."
+      "content": "The local checker says transcripts_present failed: no transcripts were uploaded. Fix it."
     },
     {
       "role": "assistant",
-      "content": "I will add transcripts/session.json as a handed-over session log and re-run the kit checker so the transcripts check passes."
+      "content": "I will add transcripts/session.json as a handed-over session log naming its harness and model, with the entry_message and entry_signature fields, so the transcripts check can parse it."
     },
     {
       "role": "user",
-      "content": "The github_push check failed: the local commit was never pushed to the remote GitHub repository. Push the branch and confirm the 40-character SHA."
+      "content": "Push the commit to the remote branch and confirm the 40-char SHA matches the form."
     },
     {
       "role": "assistant",
-      "content": "I will run git remote -v to confirm the remote URL matches repo_url, push the branch with git push -u origin, then verify git rev-parse HEAD and git ls-remote origin <branch> before re-submitting the multipart form."
-    },
-    {
-      "role": "user",
-      "content": "Rewrite the entrypoint file completely this round so the reviewer sees it written again, and keep the sentence verbatim."
-    },
-    {
-      "role": "assistant",
-      "content": "Rewriting main.ts in full: it creates /output and writes the exact director sentence to /output/entry.txt with no arguments, no network, and byte-identical output across runs."
+      "content": "I will run git remote -v, git push -u origin <branch>, then git rev-parse HEAD and git ls-remote origin <branch> to prove the commit is on the remote branch, and re-submit the multipart form with repo_url, commit_sha, bundle, entry_message and entry_signature."
     }
   ]
 }

@@ -10,4 +10,4 @@ node main.ts
 ```
 
 The entry point writes the director's one-sentence review to `/output/entry.txt`.
-No arguments, no network, deterministic output.
+Deterministic: the same bytes on every run.
