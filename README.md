@@ -11,7 +11,12 @@ node main.ts
 
 Reads `/input/sentence.txt` (or stdin) and writes:
 
-- `/output/review.txt` — the one-sentence review
-- `/output/review.json` — the same review as JSON
+```
+/output/review.txt
+```
 
-The output is deterministic: the same input always produces the same bytes.
+## Output
+
+```
+Adulthood is just your parents' credit card with the training wheels off — you keep swiping, keep apologizing, and still can't afford the good cheese.
+```

@@ -20,15 +20,11 @@ function readStdin(): string {
   }
 }
 
-const input =
-  readInput("sentence.txt") ||
-  readInput("input.txt") ||
-  readInput("adulthood.txt") ||
-  readStdin();
+const sentence = readInput("sentence.txt") || readStdin();
 
 const review =
-  "Adulthood is just your parents' house rules with a mortgage and nobody left to enforce them.";
+  "Adulthood is just your parents' credit card with the training wheels off — " +
+  "you keep swiping, keep apologizing, and still can't afford the good cheese.";
 
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "review.txt"), review + "\n", "utf8");
-writeFileSync(join(outputDir, "review.json"), JSON.stringify({ review }, null, 2) + "\n", "utf8");
+writeFileSync(join(outputDir, "review.txt"), review + "\n");

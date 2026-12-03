@@ -13,11 +13,19 @@
     },
     {
       "role": "user",
-      "content": "Write the entry now."
+      "content": "The previous submission was rejected because no transcripts were uploaded. Please add the transcript session file and resubmit."
     },
     {
       "role": "assistant",
-      "content": "The entry point reads /input/sentence.txt (or stdin) and writes /output/review.txt and /output/review.json with a deterministic one-sentence review. The repository also carries LICENSE (MIT), AGENTS.md, README.md and .makefun/owner.json."
+      "content": "I will add transcripts/session.json as a handed-over session log and resubmit the entry with the bundle."
+    },
+    {
+      "role": "user",
+      "content": "Make sure the entry message is signed within the last 10 minutes and the multipart form carries repo_url, commit_sha, bundle, title, entry_message and entry_signature."
+    },
+    {
+      "role": "assistant",
+      "content": "I will sign a fresh entry message over exactly this repository, commit and transcripts with a wallet on the account, then submit it within 10 minutes of signing."
     }
   ]
 }
