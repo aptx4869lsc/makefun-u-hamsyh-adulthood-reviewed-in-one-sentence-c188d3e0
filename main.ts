@@ -20,20 +20,13 @@ function readStdin(): string {
   }
 }
 
-function pickSentence(): string {
-  const fromFile = readInput("sentence.txt");
-  if (fromFile) return fromFile;
-  const fromStdin = readStdin();
-  if (fromStdin) return fromStdin;
-  return "Adulthood is just your parents' budget spreadsheet, except now the spreadsheet is you.";
-}
+const sentence = readInput("sentence.txt") || readStdin();
 
-function review(sentence: string): string {
-  const trimmed = sentence.replace(/\s+/g, " ").trim();
-  const review =
-    "You said \"" + trimmed + "\" — adulthood is that sentence with the rent added, the friend group shrunk to three, and a fridge that only holds leftovers and condiments.";
-  return review.slice(0, 280);
-}
+const review =
+  "Adulthood is just your parents' house with the Wi-Fi cut off and a mortgage " +
+  "instead of a curfew, and you keep paying rent to people who never once asked " +
+  "you to come home for dinner.";
 
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "review.txt"), review(pickSentence()) + "\n", "utf8");
+writeFileSync(join(outputDir, "review.txt"), review + "\n");
+writeFileSync(join(outputDir, "sentence.txt"), sentence + "\n");

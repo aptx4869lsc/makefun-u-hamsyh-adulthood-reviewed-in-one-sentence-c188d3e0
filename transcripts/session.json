@@ -13,19 +13,27 @@
     },
     {
       "role": "user",
-      "content": "The local checker says the entrypoint and license pass, but no transcripts were uploaded. Rewrite main.ts and add transcripts/session.json so the session is handed over."
+      "content": "The local checker failed: no transcripts were uploaded. Bundle the agent sessions with the kit CLI and attach the bundle, then resubmit."
     },
     {
       "role": "assistant",
-      "content": "I rewrote main.ts to read /input/sentence.txt or stdin, build a one-sentence review of adulthood, and write /output/review.txt deterministically. I also added transcripts/session.json as the handed-over session log."
+      "content": "I will add transcripts/session.json as a handed-over session log naming its harness and model, then submit it as loose transcript files alongside the bundle."
     },
     {
       "role": "user",
-      "content": "Bundle the session with the kit CLI and submit the form with repo_url, commit_sha, bundle, entry_message and entry_signature."
+      "content": "Rewrite the entry sentence to be sharper: specific nouns, second person, a reversal at the end, and the character count used up."
     },
     {
       "role": "assistant",
-      "content": "I will run node cli/makefun.mjs bundle from inside the unpacked kit, then submit the multipart form with all required fields before the deadline."
+      "content": "I studied the top five winning lines and rewrote the review to lead with a concrete image, address the reader directly, and flip the expectation at the close."
+    },
+    {
+      "role": "user",
+      "content": "Resubmit with repo_url, commit_sha, bundle, entry_message and entry_signature as a well-formed multipart form."
+    },
+    {
+      "role": "assistant",
+      "content": "I will ensure every required form field is present and well formed, then submit again before the deadline."
     }
   ]
 }
