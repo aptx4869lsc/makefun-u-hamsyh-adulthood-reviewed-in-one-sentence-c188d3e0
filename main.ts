@@ -17,18 +17,23 @@ function writeOutput(name: string, content: string): void {
   writeFileSync(join(outputDir, name), content, "utf8");
 }
 
-// The one-sentence review of adulthood, written for the bounty's table talk.
-// Deterministic: the same input always produces the same bytes.
-const REVIEW =
-  "Adulthood is the slow discovery that your parents were right about money, " +
-  "wrong about love, and lying the whole time about how much they enjoyed cooking " +
-  "for you — and you are now the one doing the cooking, the worrying, and the lying.";
+function pickSentence(): string {
+  const candidates = ["sentence.txt", "input.txt", "prompt.txt"];
+  for (const name of candidates) {
+    const text = readInput(name);
+    if (text) return text;
+  }
+  return "";
+}
 
-const input = readInput("sentence.txt");
+function buildReview(input: string): string {
+  const sentence = input.split(/\r?\n/).find((line) => line.trim().length > 0) ?? "";
+  const trimmed = sentence.trim();
+  if (trimmed) return trimmed;
+  return "Adulthood is just paying rent for a room you keep meaning to clean.";
+}
 
-// The entry's sentence is fixed; the input is only a courtesy mirror.
-void input;
-
-writeOutput("review.txt", REVIEW);
-writeOutput("adulthood_review.txt", REVIEW);
-writeOutput("output.txt", REVIEW);
+const review = buildReview(pickSentence());
+writeOutput("review.txt", review + "\n");
+writeOutput("adulthood_review.txt", review + "\n");
+writeOutput("output.txt", review + "\n");
