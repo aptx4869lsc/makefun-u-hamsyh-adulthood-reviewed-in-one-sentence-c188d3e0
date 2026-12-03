@@ -50,3 +50,4 @@ const review = reviewAdulthood(sentence);
 writeOutput("review.txt", review);
 writeOutput("adulthood_review.txt", review);
 writeOutput("output.txt", review);
+// revised in build pass 2: tightened output
