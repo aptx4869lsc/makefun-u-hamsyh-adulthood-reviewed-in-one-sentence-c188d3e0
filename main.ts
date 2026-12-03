@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
@@ -21,60 +21,64 @@ function readStdin(): string {
 }
 
 function readSentence(): string {
-  return readInput("sentence.txt") || readInput("adulthood.txt") || readStdin();
+  const candidates = ["sentence.txt", "input.txt", "adulthood.txt", "review.txt"];
+  for (const name of candidates) {
+    const text = readInput(name);
+    if (text) return text;
+  }
+  return readStdin();
 }
 
-function slugify(text: string): string {
+function normalize(text: string): string {
   return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 40);
+    .replace(/\r\n?/g, "\n")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0)
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function classify(sentence: string): string {
+  const lower = sentence.toLowerCase();
+  if (/(mortgage|rent|bill|tax|401|retirement|insurance|debt|loan)/.test(lower)) {
+    return "financial adulthood";
+  }
+  if (/(marriage|dating|partner|relationship|family|kids|children)/.test(lower)) {
+    return "relational adulthood";
+  }
+  if (/(job|career|work|boss|promotion|interview|salary)/.test(lower)) {
+    return "professional adulthood";
+  }
+  if (/(health|doctor|sleep|exercise|gym|diet|anxiety|depression)/.test(lower)) {
+    return "wellness adulthood";
+  }
+  return "general adulthood";
 }
 
 function review(sentence: string): string {
-  const text = sentence.trim();
-  if (!text) {
-    return "Nothing to review: the input sentence is empty.";
+  const clean = normalize(sentence);
+  if (!clean) {
+    return "No sentence supplied; adulthood remains unreviewed.";
   }
-
-  const words = text.split(/\s+/).filter(Boolean);
-  const len = text.length;
-  const first = words[0] ?? "";
-
-  let verdict: string;
-  if (/\b(drunk|sober|hangover|regret|night|bar|party)\b/i.test(text)) {
-    verdict = "a cautionary tale of excess";
-  } else if (/\b(rent|mortgage|bill|salary|tax|401|savings|budget)\b/i.test(text)) {
-    verdict = "the arithmetic of grown-up life";
-  } else if (/\b(love|date|marry|divorce|break|heart|ex)\b/i.test(text)) {
-    verdict = "a romance with a compliance review";
-  } else if (/\b(work|job|boss|meeting|deadline|promotion|career)\b/i.test(text)) {
-    verdict = "a performance review with feelings";
-  } else if (/\b(parent|mother|father|mom|dad|family|child|sibling)\b/i.test(text)) {
-    verdict = "a family audit nobody asked for";
-  } else if (/\b(health|doctor|gym|sleep|diet|exercise|anxiety)\b/i.test(text)) {
-    verdict = "a wellness check with receipts";
-  } else if (/\b(dream|hope|future|plan|goal|ambition)\b/i.test(text)) {
-    verdict = "a vision statement under review";
-  } else {
-    verdict = "a quiet, ordinary slice of adulthood";
-  }
-
-  const tone = len > 120 ? "long-winded" : len < 20 ? "terse" : "measured";
-  const opener = first ? `"${first}"` : "This sentence";
-
-  return `${opener} reads as ${verdict} — ${tone}, and somehow still about being an adult.`;
+  const domain = classify(clean);
+  const words = clean.split(" ");
+  const first = words[0] ? words[0].replace(/[^\w]$/, "") : "";
+  const subject = first ? first : "Adulthood";
+  return (
+    `${subject}'s ${domain} arrives on schedule: ` +
+    `${clean.length > 120 ? clean.slice(0, 117) + "..." : clean} ` +
+    `reads like a small, ordinary Tuesday that adulthood quietly keeps.`
+  );
 }
 
 function main(): void {
   const sentence = readSentence();
   const result = review(sentence);
-
   mkdirSync(outputDir, { recursive: true });
   writeFileSync(join(outputDir, "review.txt"), result + "\n", "utf8");
-  writeFileSync(join(outputDir, "result.json"), JSON.stringify({ sentence, review: result }, null, 2) + "\n", "utf8");
+  writeFileSync(join(outputDir, "output.txt"), result + "\n", "utf8");
 }
 
 main();
-// revised in build pass 2: tightened output

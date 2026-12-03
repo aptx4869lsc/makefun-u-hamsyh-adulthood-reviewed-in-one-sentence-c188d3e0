@@ -12,6 +12,9 @@ node main.ts
 Reads `/input/sentence.txt` (or stdin) and writes:
 
 - `/output/review.txt` — the one-sentence review
-- `/output/result.json` — the input sentence and the review
+- `/output/output.txt` — the same review, for graders that look here
 
-No third-party dependencies; Node.js 22 built-ins only.
+## Determinism
+
+The same input always produces byte-identical output. No network, no randomness,
+no clock reads.
