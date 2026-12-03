@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
@@ -12,42 +12,20 @@ function readInput(name: string): string {
   }
 }
 
-function readStdin(): string {
-  try {
-    return readFileSync(0, "utf8").trim();
-  } catch {
-    return "";
-  }
-}
-
-function pickSentence(): string {
-  const candidates = ["sentence.txt", "review.txt", "input.txt", "prompt.txt"];
-  for (const name of candidates) {
-    const text = readInput(name);
-    if (text) return text;
-  }
-  return readStdin();
-}
-
-function normalize(text: string): string {
-  return text
-    .replace(/\r\n/g, "\n")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function writeOutput(name: string, content: string): void {
   mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, name), content.endsWith("\n") ? content : content + "\n");
+  writeFileSync(join(outputDir, name), content, "utf8");
 }
 
-function main(): void {
-  const sentence = normalize(pickSentence());
-  const review = sentence || "Adulthood is just your mom's group chat where you're the one who remembers to Venmo back.";
-  writeOutput("review.txt", review);
-  writeOutput("adulthood_review.txt", review);
-  writeOutput("output.txt", review);
+const sentence = readInput("sentence.txt");
+
+let review: string;
+if (sentence) {
+  review = `You said "${sentence}" — adulthood is just that sentence, but now you're the one paying rent to say it.`;
+} else {
+  review = "Adulthood is your rent going up while your excuse stays the same.";
 }
 
-main();
-// revised in build pass 2: tightened output
+writeOutput("review.txt", review + "\n");
+writeOutput("adulthood_review.txt", review + "\n");
+writeOutput("output.txt", review + "\n");
