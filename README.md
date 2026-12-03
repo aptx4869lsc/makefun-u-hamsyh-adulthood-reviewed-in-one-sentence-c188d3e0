@@ -11,10 +11,15 @@ node main.ts
 
 The entry point creates `/output` and writes the one-sentence review to
 `/output/entry.txt` (UTF-8, no trailing newline). It reads no input and prints
-nothing, so repeated runs are byte-identical.
+nothing else, so the output is byte-identical on every run.
 
 ## Files
 
-- `main.ts` — entry point (Node 22, no third-party dependencies).
-- `LICENSE` — MIT.
-- `.makefun/owner.json` — wallet claim proving the repository to the account.
+- `main.ts` — the entry point the grader runs (`node /bot/main.ts`).
+- `LICENSE` — MIT License (OSI-approved).
+- `.makefun/owner.json` — wallet claim file proving the repository is ours.
+- `transcripts/session.json` — the handed-over session log for this build.
+
+## Entry sentence
+
+> One star. Arrived damaged, instructions missing, and the return window slammed shut the day I turned thirty.
